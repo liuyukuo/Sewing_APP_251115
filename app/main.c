@@ -189,6 +189,7 @@ unsigned int iSewSingCheck=0; // 缝头机探头检测时间
 unsigned int iSewSingSpeed=0; // 缝头机速度
 void Test_Run4Motors(void);
 //主函数入口
+void Demo_TubeParallelRun(void);
 int main(void)
 {
 	int i;
@@ -296,7 +297,7 @@ int main(void)
     // 4路电机单元测试（0~3号）
     // =========================
     Test_Run4Motors();
-
+    Demo_TubeParallelRun();
     // 测试完先停在这里，避免被后面的CAN/工艺流程打断
     while (1)
     {
@@ -359,8 +360,9 @@ void UnitTest(void)
 	PRINTF("DataFlashUnitTest 要：片内FALSH数据存储测试");
 	//DataFlashUnitTest();
 }
-
-
+//读取编码器的值
+//GET_Encoder
+//设置编码器的的值
 //四路电机测试
 void Test_Run4Motors(void)
 {
@@ -464,3 +466,41 @@ void assert_failed(uint8_t *file, uint32_t line)
 
 #endif
 
+ void Demo_TubeParallelRun(void)
+{
+	SEWTEOACT demoStep;
+	SEWTEOACT demoBackStep;
+
+	memset(&demoStep, 0, sizeof(demoStep));
+	memset(&demoBackStep, 0, sizeof(demoBackStep));
+
+	s_StepTecMode = MachTecAction;
+	s_StepStopState = 0;
+	s_SigFaultFlag = 0;
+
+	demoStep.cActCmd = 2;
+	demoStep.iMotorActCount = 2;
+	demoStep.MotorActInfo[0].cMotorID = 7;
+	demoStep.MotorActInfo[0].cMotorMode = 6;
+	demoStep.MotorActInfo[0].iMotorValue = 1;
+	demoStep.MotorActInfo[1].cMotorID = 8;
+	demoStep.MotorActInfo[1].cMotorMode = 6;
+	demoStep.MotorActInfo[1].iMotorValue = 1;
+
+	demoBackStep.cActCmd = 2;
+	demoBackStep.iMotorActCount = 2;
+	demoBackStep.MotorActInfo[0].cMotorID = 7;
+	demoBackStep.MotorActInfo[0].cMotorMode = 0;
+	demoBackStep.MotorActInfo[0].iMotorValue = 0;
+	demoBackStep.MotorActInfo[1].cMotorID = 8;
+	demoBackStep.MotorActInfo[1].cMotorMode = 0;
+	demoBackStep.MotorActInfo[1].iMotorValue = 0;
+
+	while (1)
+	{
+		SewingAction(demoStep);
+		//Delayms(800);
+		SewingAction(demoBackStep);
+		Delayms(800);
+	}
+}

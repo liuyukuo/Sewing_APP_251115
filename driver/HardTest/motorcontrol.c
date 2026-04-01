@@ -1,19 +1,19 @@
 /*****************************************************************************
-* Copyright 2020 浙江
+* Copyright 2020 ??
 * All right reserved
 *
-*文件名称：BoardCtrl.h
+*????????BoardCtrl.h
 *
-*文件标识：
-*摘    要：spi初始化
+*????????
+*?    ???spi?????
 *
 *
-*当前版本：1.0
-*作   者：Liu
-*日   期：2020-10-17
-*编译环境：E:\Program Files (x86)\Source Insigtht\Source Insigtht4
+*????汾??1.0
+*??   ???Liu
+*??   ???2020-10-17
+*????????E:\Program Files (x86)\Source Insigtht\Source Insigtht4
 *
-*历史信息：
+*????????
 ******************************************************************************/
 
 #include "motorcontrol.h"
@@ -29,13 +29,13 @@ static uint16_t     MotorControlBoardId2 = 2;
 #define MOTOR_CONTROL_ERROR_UNDEFINED_FUNCTION1(errorNb)   (BSP_MotorControl1_ErrorHandler(MOTOR_CONTROL_ERROR_0|(errorNb)))
 #define MOTOR_CONTROL_ERROR_UNDEFINED_FUNCTION2(errorNb)   (BSP_MotorControl2_ErrorHandler(MOTOR_CONTROL_ERROR_0|(errorNb)))
 
-void BSP_MotorControl1_Init(uint8_t id, uint8_t nbDevices) //用SPI1通信的控制板初始化
+void BSP_MotorControl1_Init(uint8_t id, uint8_t nbDevices) //??SPI1????????????
 {
 
 
     if (id == BSP_MOTOR_CONTROL_BOARD_ID_POWERSTEP01)
     {
-        motorDrvHandle1 = Powerstep01_1_GetMotorHandle();   /*结构体指针*/
+        motorDrvHandle1 = Powerstep01_1_GetMotorHandle();   /*???????*/
     }
     if ((motorDrvHandle1 != 0) && (motorDrvHandle1->Init != 0))
     {
@@ -127,7 +127,7 @@ void BSP_MotorControl1_ErrorHandler(uint16_t error)
             /* Infinite loop as Error handler must be defined*/
 //          if()
 //          {
-// //           break; //2022.7.10 调试用
+// //           break; //2022.7.10 ??????
 //           }  
         }
     }
@@ -386,7 +386,7 @@ void BSP_MotorControl1_GoTo(uint8_t deviceId, int32_t targetPosition)
 {
     if ((motorDrvHandle1 != 0) && (motorDrvHandle1->GoTo != 0))
     {
-        motorDrvHandle1->GoTo(deviceId, targetPosition);           /* 将结构体内的*GOTO的参数改为（0，-6400）*/
+        motorDrvHandle1->GoTo(deviceId, targetPosition);           /* ?????????*GOTO??????????0??-6400??*/
     }
     else
     {
@@ -1281,13 +1281,13 @@ void BSP_MotorControl1_StopStepClock(void)
  */
 
 /************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/
-void BSP_MotorControl2_Init(uint8_t id, uint8_t nbDevices) //用SPI1通信的控制板初始化
+void BSP_MotorControl2_Init(uint8_t id, uint8_t nbDevices) //??SPI1????????????
 {
 
 
     if (id == BSP_MOTOR_CONTROL_BOARD_ID_POWERSTEP01)
     {
-        motorDrvHandle2 = Powerstep01_2_GetMotorHandle();   /*结构体指针*/
+        motorDrvHandle2 = Powerstep01_2_GetMotorHandle();   /*???????*/
     }
     if ((motorDrvHandle2 != 0) && (motorDrvHandle2->Init != 0))
     {
@@ -1634,7 +1634,7 @@ void BSP_MotorControl2_GoTo(uint8_t deviceId, int32_t targetPosition)
 {
     if ((motorDrvHandle2 != 0) && (motorDrvHandle2->GoTo != 0))
     {
-        motorDrvHandle2->GoTo(deviceId, targetPosition);           /* 将结构体内的*GOTO的参数改为（0，-6400）*/
+        motorDrvHandle2->GoTo(deviceId, targetPosition);           /* ?????????*GOTO??????????0??-6400??*/
     }
     else
     {
