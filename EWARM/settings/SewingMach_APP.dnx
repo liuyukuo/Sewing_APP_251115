@@ -1,0 +1,315 @@
+<?xml version="1.0"?>
+<settings>
+    <Stack>
+        <FillEnabled>0</FillEnabled>
+        <OverflowWarningsEnabled>1</OverflowWarningsEnabled>
+        <WarningThreshold>90</WarningThreshold>
+        <SpWarningsEnabled>1</SpWarningsEnabled>
+        <WarnLogOnly>1</WarnLogOnly>
+        <UseTrigger>1</UseTrigger>
+        <TriggerName>main</TriggerName>
+        <LimitSize>0</LimitSize>
+        <ByteLimit>50</ByteLimit>
+    </Stack>
+    <DebugChecksum>
+        <Checksum>1301381895</Checksum>
+    </DebugChecksum>
+    <Exceptions>
+        <StopOnUncaught>_ 0</StopOnUncaught>
+        <StopOnThrow>_ 0</StopOnThrow>
+    </Exceptions>
+    <CodeCoverage>
+        <Enabled>_ 0</Enabled>
+    </CodeCoverage>
+    <CallStack>
+        <ShowArgs>0</ShowArgs>
+    </CallStack>
+    <Disassembly>
+        <MixedMode>1</MixedMode>
+        <InstrCount>0</InstrCount>
+    </Disassembly>
+    <JLinkDriver>
+        <LeaveTargetRunning>_ 0</LeaveTargetRunning>
+        <CStepIntDis>_ 0</CStepIntDis>
+        <jlinkResetStyle>12</jlinkResetStyle>
+        <jlinkResetStrategy>0</jlinkResetStrategy>
+        <MultiCoreRunAll>0</MultiCoreRunAll>
+        <TraceBufferSize>0x10000</TraceBufferSize>
+        <TraceStallIfFIFOFull>0x0</TraceStallIfFIFOFull>
+        <TracePortSize>0x4</TracePortSize>
+    </JLinkDriver>
+    <SWOTraceHWSettings>
+        <OverrideDefaultClocks>0</OverrideDefaultClocks>
+        <CpuClock>72000000</CpuClock>
+        <ClockAutoDetect>0</ClockAutoDetect>
+        <ClockWanted>2000000</ClockWanted>
+        <JtagSpeed>2000000</JtagSpeed>
+        <Prescaler>36</Prescaler>
+        <TimeStampPrescIndex>0</TimeStampPrescIndex>
+        <TimeStampPrescData>0</TimeStampPrescData>
+        <PcSampCYCTAP>1</PcSampCYCTAP>
+        <PcSampPOSTCNT>15</PcSampPOSTCNT>
+        <PcSampIndex>0</PcSampIndex>
+        <DataLogMode>0</DataLogMode>
+        <ITMportsEnable>0</ITMportsEnable>
+        <ITMportsTermIO>0</ITMportsTermIO>
+        <ITMportsLogFile>0</ITMportsLogFile>
+        <ITMlogFile>$PROJ_DIR$\ITM.log</ITMlogFile>
+    </SWOTraceHWSettings>
+    <Log_file>
+        <LoggingEnabled>_ 0</LoggingEnabled>
+        <LogFile>_ ""</LogFile>
+        <Category>_ 0</Category>
+    </Log_file>
+    <Disassemble_mode>
+        <mode>0</mode>
+    </Disassemble_mode>
+    <PlDriver>
+        <FirstRun>0</FirstRun>
+        <MemConfigValue>F:\ewarm9.6.3\arm\config\debugger\GD\GD32F303xE.ddf</MemConfigValue>
+    </PlDriver>
+    <ArmDriver>
+        <EnforceMemoryConfiguration>1</EnforceMemoryConfiguration>
+        <EnableCache>0</EnableCache>
+    </ArmDriver>
+    <Trace1>
+        <Enabled>0</Enabled>
+        <ShowSource>1</ShowSource>
+    </Trace1>
+    <CallStackLog>
+        <Enabled>0</Enabled>
+    </CallStackLog>
+    <CallStackStripe>
+        <ShowTiming>1</ShowTiming>
+    </CallStackStripe>
+    <LogFile>
+        <LoggingEnabled>_ 0</LoggingEnabled>
+        <LogFile>_ "$PROJ_DIR$\LogFile1.log"</LogFile>
+        <Category2>_ 2</Category2>
+    </LogFile>
+    <TerminalIO>
+        <InputSource>1</InputSource>
+        <InputMode2>10</InputMode2>
+        <Filename>$PROJ_DIR$\TermIOInput.txt</Filename>
+        <InputEcho>1</InputEcho>
+        <ShowReset>0</ShowReset>
+        <InputEncodingICU>0</InputEncodingICU>
+        <OutputEncodingICU>0</OutputEncodingICU>
+    </TerminalIO>
+    <DisassembleMode>
+        <mode>0</mode>
+    </DisassembleMode>
+    <struct_types>
+        <Fmt0>CANDATAINFO-cCmdData	4	0</Fmt0>
+        <Fmt1>CANDATAINFO-cRecvBufLen	4	0</Fmt1>
+        <Fmt2>CANDATAINFO-cRecvDataLen	4	0</Fmt2>
+        <Fmt3>CANDATAINFO-cRecvState	4	0</Fmt3>
+        <Fmt4>CANDATAINFO-cSendDataLen	4	0</Fmt4>
+        <Fmt5>CANDATAINFO-lngSendComStatus	4	0</Fmt5>
+        <Fmt6>CANRECVINFO-iID	4	0</Fmt6>
+        <Fmt7>CanRxMsg-ExtId	4	0</Fmt7>
+        <Fmt8>GASCHECKINFO-cDelayTime	4	0</Fmt8>
+        <Fmt9>GASCHECKINFO-cGasCheckAngle	4	0</Fmt9>
+        <Fmt10>GASCHECKINFO-cGasCheckIOState	4	0</Fmt10>
+        <Fmt11>GASCHECKINFO-cGasCheckOrder	4	0</Fmt11>
+        <Fmt12>GASCHECKINFO-cGasCheckPort	4	0</Fmt12>
+        <Fmt13>GASCHECKINFO-cGasCheckType	4	0</Fmt13>
+        <Fmt14>GASCHECKINFO-cSignalDetectSwitch1	4	0</Fmt14>
+        <Fmt15>GASCHECKINFO-cSignalDetectSwitch2	4	0</Fmt15>
+        <Fmt16>MOTORACTINFO-iMotorValue	4	0</Fmt16>
+        <Fmt17>MotorParam-iPosition	4	0</Fmt17>
+        <Fmt18>SEWMOTOPECUR-iOpeCur	4	0</Fmt18>
+        <Fmt19>SEWTEOACT-cStepNO	3	0</Fmt19>
+        <Fmt20>SEWTEOITEM-cItemStepNum	3	0</Fmt20>
+        <Fmt21>SIGNALDATAREG-longdata	4	0</Fmt21>
+        <Fmt22>VALVESIGNALINFO-cValSgnID	4	0</Fmt22>
+        <Fmt23>VALVESIGNALINFO-cValSgnState	4	0</Fmt23>
+        <Fmt24>VALVESIGNALINFO-cValSgnType	4	0</Fmt24>
+        <Fmt25>VALVEUNION-longVal	4	0</Fmt25>
+    </struct_types>
+    <array_types>
+        <Fmt0>UCHAR[10]	4	0</Fmt0>
+        <Fmt1>UCHAR[16]	4	0</Fmt1>
+        <Fmt2>UCHAR[2048]	4	0</Fmt2>
+        <Fmt3>UCHAR[50]	4	0</Fmt3>
+        <Fmt4>int32_t[16]	3	0</Fmt4>
+        <Fmt5>int8_t[100]	3	0</Fmt5>
+        <Fmt6>u16[100]	3	0</Fmt6>
+        <Fmt7>u16[16]	4	0</Fmt7>
+        <Fmt8>u16[3]	4	0</Fmt8>
+        <Fmt9>u16[50]	3	0</Fmt9>
+        <Fmt10>u16[5]	4	0</Fmt10>
+        <Fmt11>u16[8]	3	0</Fmt11>
+        <Fmt12>u8[100]	3	0</Fmt12>
+        <Fmt13>u8[10]	4	0</Fmt13>
+        <Fmt14>u8[16]	4	0</Fmt14>
+        <Fmt15>u8[2048]	4	0</Fmt15>
+        <Fmt16>u8[3]	4	0</Fmt16>
+        <Fmt17>u8[64]	4	0</Fmt17>
+        <Fmt18>u8[6]	4	0</Fmt18>
+        <Fmt19>u8[8]	4	0</Fmt19>
+        <Fmt20>uint8_t[32]	3	0</Fmt20>
+        <Fmt21>uint8_t[3]	4	0</Fmt21>
+        <Fmt22>uint8_t[5]	4	0</Fmt22>
+        <Fmt23>uint8_t[6]	4	0</Fmt23>
+        <Fmt24>unsigned char[102]	3	0</Fmt24>
+        <Fmt25>unsigned char[2048]	4	0</Fmt25>
+        <Fmt26>unsigned char[256]	4	0</Fmt26>
+        <Fmt27>unsigned char[3]	4	0</Fmt27>
+        <Fmt28>unsigned char[400]	4	0</Fmt28>
+        <Fmt29>unsigned char[8]	4	0</Fmt29>
+    </array_types>
+    <watch_formats>
+        <Fmt0>{W}1:0x000001Bfffef0Bf9	4	0</Fmt0>
+        <Fmt1>{W}1:ADDRESS	4	0</Fmt1>
+        <Fmt2>{W}1:All	4	0</Fmt2>
+        <Fmt3>{W}1:CanRecvDataInfo.iID	4	0</Fmt3>
+        <Fmt4>{W}1:CodeHigh	4	0</Fmt4>
+        <Fmt5>{W}1:CodeLow	4	0</Fmt5>
+        <Fmt6>{W}1:EdPosHigh	4	0</Fmt6>
+        <Fmt7>{W}1:EdPosLow	4	0</Fmt7>
+        <Fmt8>{W}1:EncReal	3	0</Fmt8>
+        <Fmt9>{W}1:EncShould	3	0</Fmt9>
+        <Fmt10>{W}1:Enc_Real_Dec	3	0</Fmt10>
+        <Fmt11>{W}1:ExtSignBit	4	0</Fmt11>
+        <Fmt12>{W}1:ExternStandard	4	0</Fmt12>
+        <Fmt13>{W}1:MachineState	4	0</Fmt13>
+        <Fmt14>{W}1:MotorZore	4	0</Fmt14>
+        <Fmt15>{W}1:MtrAct-&gt;iMotorValue	4	0</Fmt15>
+        <Fmt16>{W}1:NBA	3	0</Fmt16>
+        <Fmt17>{W}1:NeedleCount	3	0</Fmt17>
+        <Fmt18>{W}1:OutValArray[0]	4	0</Fmt18>
+        <Fmt19>{W}1:OutValArray[1]	4	0</Fmt19>
+        <Fmt20>{W}1:OutValArray[2]	4	0</Fmt20>
+        <Fmt21>{W}1:PosParam	4	0</Fmt21>
+        <Fmt22>{W}1:RecPos	4	0</Fmt22>
+        <Fmt23>{W}1:Self	4	0</Fmt23>
+        <Fmt24>{W}1:SetStepA	3	0</Fmt24>
+        <Fmt25>{W}1:SewTeoFileContext.SewTeoStats.SewTeoItem[1].cItemStepNum	3	0</Fmt25>
+        <Fmt26>{W}1:SewToeReadAddr	4	0</Fmt26>
+        <Fmt27>{W}1:SewingEndStep	3	0</Fmt27>
+        <Fmt28>{W}1:SewingNeedleNum	3	0</Fmt28>
+        <Fmt29>{W}1:SewingStartStep	3	0</Fmt29>
+        <Fmt30>{W}1:SewingStep	3	0</Fmt30>
+        <Fmt31>{W}1:SigCorrectFlag	4	0</Fmt31>
+        <Fmt32>{W}1:SigRepairFlag	4	0</Fmt32>
+        <Fmt33>{W}1:SignErrorBit	4	0</Fmt33>
+        <Fmt34>{W}1:SignalBits	4	0</Fmt34>
+        <Fmt35>{W}1:SignalDataReg.longdata	4	0</Fmt35>
+        <Fmt36>{W}1:StepMAX	3	0</Fmt36>
+        <Fmt37>{W}1:TechStep	4	0</Fmt37>
+        <Fmt38>{W}1:Temp	3	0</Fmt38>
+        <Fmt39>{W}1:TempPosHigh	4	0</Fmt39>
+        <Fmt40>{W}1:TempPosLow	4	0</Fmt40>
+        <Fmt41>{W}1:TempQueSgn.longdata	4	0</Fmt41>
+        <Fmt42>{W}1:TempSendBuf[0]	4	0</Fmt42>
+        <Fmt43>{W}1:TempSendBuf[1]	1	0</Fmt43>
+        <Fmt44>{W}1:TempSendBuf[2]	4	0</Fmt44>
+        <Fmt45>{W}1:TempStandard	4	0</Fmt45>
+        <Fmt46>{W}1:ValveUnion.longVal	4	0</Fmt46>
+        <Fmt47>{W}1:cDataHigh	4	0</Fmt47>
+        <Fmt48>{W}1:cDataLow	4	0</Fmt48>
+        <Fmt49>{W}1:cExtiStopFlag	4	0</Fmt49>
+        <Fmt50>{W}1:cID	3	0</Fmt50>
+        <Fmt51>{W}1:cSigFaultFlag	3	0</Fmt51>
+        <Fmt52>{W}1:cStepStopFlag	4	0</Fmt52>
+        <Fmt53>{W}1:c_TargetPos	4	0</Fmt53>
+        <Fmt54>{W}1:errexit	4	0</Fmt54>
+        <Fmt55>{W}1:i	3	0</Fmt55>
+        <Fmt56>{W}1:iCANIDBit	4	0</Fmt56>
+        <Fmt57>{W}1:iEncoder[1]	3	0</Fmt57>
+        <Fmt58>{W}1:iMotorEdPos	4	0</Fmt58>
+        <Fmt59>{W}1:iNewRncoder	4	0</Fmt59>
+        <Fmt60>{W}1:m	4	0</Fmt60>
+        <Fmt61>{W}1:numberOfDevices1	4	0</Fmt61>
+        <Fmt62>{W}1:numberOfDevices2	4	0</Fmt62>
+        <Fmt63>{W}1:p	3	0</Fmt63>
+        <Fmt64>{W}1:p1[0]	4	0</Fmt64>
+        <Fmt65>{W}1:p1[1]	4	0</Fmt65>
+        <Fmt66>{W}1:pToTransmitByte[0]	4	0</Fmt66>
+        <Fmt67>{W}1:pToTransmitByte[1]	4	0</Fmt67>
+        <Fmt68>{W}1:qqqqqq	4	0</Fmt68>
+        <Fmt69>{W}1:r[0]	4	0</Fmt69>
+        <Fmt70>{W}1:r[1]	4	0</Fmt70>
+        <Fmt71>{W}1:s_Type	4	0</Fmt71>
+        <Fmt72>{W}1:uTempStep	2	0</Fmt72>
+        <Fmt73>{W}1:wFlag	4	0</Fmt73>
+    </watch_formats>
+    <Trace2>
+        <Enabled>0</Enabled>
+        <ShowSource>0</ShowSource>
+    </Trace2>
+    <SWOTraceWindow>
+        <PcSampling>0</PcSampling>
+        <InterruptLogs>0</InterruptLogs>
+        <ForcedTimeStamps>0</ForcedTimeStamps>
+        <EventCPI>0</EventCPI>
+        <EventEXC>0</EventEXC>
+        <EventFOLD>0</EventFOLD>
+        <EventLSU>0</EventLSU>
+        <EventSLEEP>0</EventSLEEP>
+    </SWOTraceWindow>
+    <PowerLog>
+        <GraphEnabled>0</GraphEnabled>
+        <LogEnabled>0</LogEnabled>
+        <ShowTimeLog>1</ShowTimeLog>
+        <Title_0>I0</Title_0>
+        <Symbol_0>0 4 0</Symbol_0>
+        <LiveEnabled>0</LiveEnabled>
+        <LiveFile>PowerLogLive.log</LiveFile>
+    </PowerLog>
+    <DataLog>
+        <GraphEnabled>0</GraphEnabled>
+        <LogEnabled>0</LogEnabled>
+        <ShowTimeLog>1</ShowTimeLog>
+        <SumEnabled>0</SumEnabled>
+        <ShowTimeSum>1</ShowTimeSum>
+    </DataLog>
+    <InterruptLog>
+        <GraphEnabled>0</GraphEnabled>
+        <LogEnabled>0</LogEnabled>
+        <ShowTimeLog>1</ShowTimeLog>
+        <SumEnabled>0</SumEnabled>
+        <ShowTimeSum>1</ShowTimeSum>
+        <SumSortOrder>0</SumSortOrder>
+    </InterruptLog>
+    <EventLog>
+        <GraphEnabled>0</GraphEnabled>
+        <LogEnabled>0</LogEnabled>
+        <ShowTimeLog>1</ShowTimeLog>
+        <Title_0>Ch3</Title_0>
+        <Symbol_0>0 0 1</Symbol_0>
+        <Title_1>Ch2</Title_1>
+        <Symbol_1>0 0 1</Symbol_1>
+        <Title_2>Ch1</Title_2>
+        <Symbol_2>0 0 1</Symbol_2>
+        <Title_3>Ch0</Title_3>
+        <Symbol_3>0 0 1</Symbol_3>
+        <SumEnabled>0</SumEnabled>
+        <ShowTimeSum>1</ShowTimeSum>
+        <SumSortOrder>0</SumSortOrder>
+    </EventLog>
+    <TermIOLog>
+        <LoggingEnabled>_ 0</LoggingEnabled>
+        <LogFile>_ ""</LogFile>
+    </TermIOLog>
+    <Aliases>
+        <Count>0</Count>
+        <SuppressDialog>0</SuppressDialog>
+    </Aliases>
+    <Breakpoints2>
+        <Count>0</Count>
+    </Breakpoints2>
+    <DriverProfiling>
+        <Enabled>0</Enabled>
+        <Mode>3</Mode>
+        <Graph>0</Graph>
+        <Symbiont>0</Symbiont>
+        <Exclusions />
+    </DriverProfiling>
+    <PowerProbe>
+        <Frequency>10000</Frequency>
+        <Probe0>I0</Probe0>
+        <ProbeSetup0>2 1 1 2 0 0</ProbeSetup0>
+    </PowerProbe>
+</settings>

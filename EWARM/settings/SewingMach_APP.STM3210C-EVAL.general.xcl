@@ -1,0 +1,15 @@
+F:\ewarm9.6.3\arm\bin\armPROC.dll
+
+ F:\ewarm9.6.3\arm\bin\armJLINK.dll
+
+ F:\Sewing_APP_251115-2\Sewing_APP_251115\EWARM\STM3210C-EVAL\Exe\Project.out
+
+ --plugin=F:\ewarm9.6.3\arm\bin\armLibSupportUniversal.dll
+
+ --device_macro=F:\ewarm9.6.3\arm/config/debugger/GD/GD32F30x.dmac
+
+ --flash_loader=F:\ewarm9.6.3\arm/config/flashloader/GD/FlashGD32F30xxE.board
+
+ 
+
+

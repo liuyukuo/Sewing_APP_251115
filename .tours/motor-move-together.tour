@@ -1,0 +1,41 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "motor move together",
+  "steps": [
+    {
+      "file": "app/ToeTechnology.c",
+      "description": "六个电机可以操作，现在希望除了频率以外的两个电机，袜筒上下和袜筒摆动的运动同时进行，现在的逻辑是，每个电机单独执行\r\n",
+      "line": 2023
+    },
+    {
+      "file": "app/ToeTechnology.c",
+      "description": "位置模式的意思是：电机直接移动到传入的位置值，参数模式的意思是：根据参数编号从配置表中读取位置值\r\n",
+      "line": 499
+    },
+    {
+      "file": "app/ToeTechnology.c",
+      "description": "对于参数模式：我们需要根据传输的值，到参数表中查找到相应的电机值",
+      "line": 513
+    },
+    {
+      "file": "app/inc/ToeTechnology.h",
+      "description": "电机控制的所有参数，对于不同的参数需要进行不同的处理",
+      "line": 105
+    },
+    {
+      "file": "app/ToeTechnology.c",
+      "description": "6 缝头风门  7 袜筒摆动 8 袜筒升降 9 抓手上下 10 摆臂左右 11 摆臂上下 12 缝头电机 13 缝齿电机 14 翻盖电机 15 左棱角 16 右棱角 17 推杆电机 18 袜筒上下\r\n缝头板的电机编号 0 缝头电机 1 袜筒摆动 2 袜筒升降 3 抓手上下 4 摆臂左右 5 摆臂上下 6 翻盖电机 7 缝齿电机 8 缝头风门\r\n上位机电机的编号和下位机电机编号不统一首先要进行变换",
+      "line": 459
+    },
+    {
+      "file": "app/ToeTechnology.c",
+      "description": "s_SewMotorContinuFlag 表示当前是否处于故障继续模式\r\n0 - 正常模式（不是从故障中恢复）\r\n1 - 故障继续模式（从故障中断点继续执行）\r\n如果是正常模式，那么要通过MotorControl_GetPosition(MotorId)获取电机当前实际位置，该函数是查询powerstep01芯片中的ABP寄存器的值来知晓当前步进电机位置\r\n并且把这个位置作为动作开始时的位置放入到相应的StepMotoRunInfo[MotorId] 信息结构之中\r\n\r\n记录电机在执行新动作前的准确位置，用于后续位置的验证，行程的计算和故障分析，如果发生故障，那么使用故障前的起始位置点，如果重复读取的话会造成故障前运动的实际距离被忽视，\r\n可能会让实际移动的值大于所希望的值\r\n\r\n导致\r\n\r\n行程计算错误：丢失了故障前已完成的移动距离\r\n工艺分析困难：无法分析完整的动作轨迹\r\n统计不准确：单次动作的实际总行程被分割",
+      "line": 663
+    },
+    {
+      "file": "app/ToeTechnology.c",
+      "description": "该位置的逻辑，在设备处于基本复位模式时，如果检测到电机的当前位置iMotorPos是一个负值，则立即中断当前的电机动作处理流程，避免电机在处于负位置的情况下执行可能导致错误或危险的操作。",
+      "line": 669
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "workspace": {
+    "path": "${workspaceFolder}\\EWARM\\SewingMach_APP.eww"
+  },
+  "workspaces": {
+    "${workspaceFolder}\\EWARM\\SewingMach_APP.eww": {
+      "configs": {
+        "${workspaceFolder}\\EWARM\\SewingMach_APP.ewp": "STM3210C-EVAL"
+      },
+      "selected": {
+        "path": "${workspaceFolder}\\EWARM\\SewingMach_APP.ewp"
+      }
+    }
+  },
+  "workbench": {
+    "path": "F:\\ewarm9.6.3"
+  }
+}

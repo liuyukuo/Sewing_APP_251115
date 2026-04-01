@@ -1,0 +1,317 @@
+2022.4.21  翻盖电机减速改为10000，靠探头位置来移动
+
+2022.4.22  改速度可以慢速
+2022.4.26  急停加数据处理问题  WorkInfo.cEmgeStop
+//国产CPU
+#define  GDCPU
+
+2022.7.16 循环测试
+2022.8.4  袜筒倾斜方向反
+2022.8.5  归零气阀不自动自行，压盘和 翻袜管销子
+2022.8.7 
+    s_SewingStep=s_SewStartStep;//2022.8.7
+
+if ((WorkSetListInfo[iRows].cDisFileName[0] != 0)&&(WorkSetListInfo[iRows].cCatFileName[0] != 0))
+
+2022.8.12  加电流保护开，电流保护电流分路设置
+
+2022.8.14 归零速度，都按最低速发送
+
+2022.8.19  修改倍频
+	if ( (Tempsignal.longdata & SIGNAL39) == SIGNAL39 )    //如果当前处于零位  抓手上限位    SIGNAL39 是零位，原来判断 SIGNAL38
+2022.8.23  步进测试 碰到探头，步进值设为0
+
+2022.8.24  新板子，缝头复位左右和原来 颠倒了，现在改为 一起一次复位，可以通用
+2022.8.老5  袜机气阀优化控制
+2022.8.29    压环 循环次数地址错位   if(s_RepeatRan[i][2]!=0) //2022.8.29  翻袜次数  摆动次数 为0 ，跳过
+
+····················	SewTeoFileContext.SewTeoParam.iSewTurnNum   翻袜次数
+		SewTeoFileContext.SewTeoParam.iSlvSwingNum   摆动次数  为0时候跳过
+
+		s_RepeatRan[1][2] = SewTeoFileContext.SewTeoParam.iSlvSwingNum; 
+		s_RepeatRan[1][0]   s_RepeatRan[1][1]  开始
+
+
+	                s_RepeatRan[0][2] = SewTeoFileContext.SewTeoParam.iSewTurnNum;   //缝头文件读取的循环参数（缝头翻袜次数）  需要循环几次
+
+2022.8.31     缝头自己控制 3个吹气 ，故障时候自动亮灯，运行灯灭
+		34-153  落袜吹气  75-154    纱盘吹气  97-155    铜管向上吹气
+			BackLedLevel(s_LedLevelArr[0]);   //灯灭
+			BackLedLevel(s_LedLevelArr[1]);    //灯亮	·
+2022.9.1   撸袜次数，当  iSewRollNum
+2022.9.5   复位就按归零速度，抓手，摆臂升降，袜筒升降原来*2
+                缝头灯控制，自动运行的时候才灭掉
+                 吹气要袜机高低压配合
+2022.9.14   缝齿电机 脉冲10个误差报错   缝头缝前100转，点动也变慢
+2022.9.15  空状态，急停变为单步 改中断有限级 0
+2022.9.19                  if (s_ActionType == 1) // 落袜
+              		  {
+					s_SpecialAlarmType = 0;
+					s_SewWorkState = 1;          
+                    		s_FallStockCount=SewSensInfo[25].cSens; //2022.9.19
+ 2022.9.22 改返回协议 最高位位1 ，缝头移出 BUG 
+			u8 s_SewResetState = 0;
+		u8 s_SewRreFinshStep=0;  //前面完成的步段
+2022.9.24              s_SewBigStep=0;//2022.9.24
+2022.9.25                                         //没收到信号
+                      MotorControl_CmdGoTo(TubeUDMotor, -3);  //往下走3个
+2022.9.26   中断里面用全局变量了
+    SIGNALDATAREG SignalDataRegTemp; //2022.9.26 不影响全局的，中断打断出问题
+    if(s_SewWorkState==3) //2022.9.26  防止出错，不能动
+    {
+       if((s_MotorFaultFlag==0)&&(s_SigFaultFlag==0)&&(s_SpecialAlarmType==0))
+       {
+          //全部没错误的时候，自己清错误标志
+          s_SewWorkState=1; //变空闲
+        }   
+    
+     }  
+2022.10.5  按急停照明灯亮
+
+2022.10.13  电机故障，按继续，不保留电机位置，要不然在报错，重做出错
+	//电机故障，执行继续标志位，不记忆电机位置 2022.10.13
+	u8 s_SewMotorContinuFlag = 0;  
+2022.10.22   信号报错，0开始改为1开始 上位机同步改过，步进电流加大
+
+2022.11.24  盲缝
+2022.12.10   下发数据少了
+2023.3.9        移值 CAN 信号板通信   Sewing_APP_0219wcp  上改
+2023.3.16     改缝齿电机0.9度  
+	//2023.3.16  定义缝齿电机脉冲数 
+	#define SewCLK    800;
+               缝头气阀测试后，和缝头板不一致，缝头板控制袜机气阀，影响袜机气阀？
+2023.3.17 用气阀配置表 34 75  97
+				if (ValveSignalInfo[j].cValSgnID == 34)   
+				{
+					//cIDTRUE =77;//2023.3.16  57;//落袜吹气153;
+                    cIDTRUE=GasConfigInfo.GasCheckInfo[34-1].cGasCheckPort;’
+2023.3.21   翻盖电机 走限位，100值，信号受到就停机
+2023.3.26   缝头绕线速度变慢 一半，后恢复
+         //2023.3.26   
+         MotorControl_SetParam(SewingMotor, Powerstep01_1_MAX_SPEED, MaxSpd_rmin_to_Par(SewTeoFileContext.SewTeoParam.iSewTeoMtrSpd/2));    
+2023.4.18   Powerstep01_2_WaitWhileActive         IWDG_ReloadCounter();	//喂狗   2023.4.18  终端里面 SYSTICK 不执行
+                        if(iMotorEdPos>0x8000)  //2023.4.18
+                        {
+                          iMotorEdPos=-(0xffff-iMotorEdPos);
+                        
+                         }  
+        //2023.4.18   零位附近有负数  如  65532  是-1
+         	if (RealVal > 0x8000)   
+            { //为负数
+            
+              RealValComp=-(0xffff-RealVal);
+            }  
+            else
+            {
+               RealValComp=RealVal;
+            
+             }  
+2023.4.18  和3M16一样
+2023.4.28   电机复位超时处理
+2023.5.5  摆臂左右极限处理，多走800个脉冲找触电
+2023.5.6        测试时候                //2023.5.6  摆臂左右碰到限位要停
+2023.5.24  延时改小，报错    缝头电机 报摆臂左右错误，延时报归零
+		for (j = 0;  j < 140; j++)   //2023.5.8  140   2023.5.24 改70  5， 8 报左右零位错误
+          MotorControl_CmdReleaseSw(SewingMotor, ACTION_RESET, FORWARD); //先找0点位置
+            MotorControl_WaitTimeActive(SewingMotor, 4000);
+ 2023.6.3  6.4  改急停后，长按运行，缝头按30转动           
+2023.6.9  缝头断线，按5 执行返回链条，继续织
+
+2023.6.23  缝头绕线的时候 缝齿要不动              s_SewingModeTemp=s_SewingMode; 
+2023.6.24   步进电机测试归零后，不在来回动    缝头效验也可以单步，上位机也可以控制
+2023.7.13   加传 逻辑版本号 ，需要FPGA 同时更新
+2023.7.17   摆臂保护，灵敏度有效，可以关         //2023.7.17 前面4大步在报这个错误   缝头机位置，前4部才报错
+                   缝头校准走缝头复位动作，可以中间打断
+2023.7.18   上电时候，归零时间长，其他时间延时时间短
+                    缝头步进测试里面不用报警
+2023.7.28    
+                     缝头机位置报警先取消
+	    步进测试过后，执行基本复位
+                    特殊故障4日志没记录
+                    缝头断线按5 机头不抬起，手动可以直接运行可以到下个停机位置
+                    照明灯按缝头自动 2秒灭掉
+
+	   if ((SewingCmd.cSewBigStep <= SEWBASESTEP)||	    (SewingCmd.cSewBigStep==38)||                                    (SewingCmd.cSewBigStep==39)) //2023.7.28
+                  报警灯优化
+ 2023.7.31                  //2023.7.31
+                 s_SewWorkState = 1;                
+2023.8.1   按金属运行按钮  缝头灯亮
+2023.8.4   风门测试归零不影响运行状态
+2023.8.9   电机延时时间不对
+                 缝头前缝头针数设置后，一直不动
+2023.9.2   把信号查询放到前面
+2023.9.11  气阀按气阀配置表执行   
+	 //2023.9.12 按气阀配置表来执行	cIDTRUE = ValveSignalInfo[j].cValSgnID;
+                  cIDTRUE=GasConfigInfo.GasCheckInfo[ValveSignalInfo[j].cValSgnID-1].cGasCheckPort;
+  	  IDTRUE=GasConfigInfo.GasCheckInfo[ID-1].cGasCheckPort;  //2023.9.12
+2023.9.15                      if (s_StepTecMode == BasResetMode)   //2023.9.15  基本复位，为负时候不执行 退出
+	EncoderRst(PlateUDMotor); // 找到零点后清0编码器  2023.9.15
+                EncoderRst(PlateLRMotor); // 找到零点后清0编码器   2023.9.15
+	EncoderRst(SewPlateMotor); // 找到零点后清0编码器  2023.9.15
+	EncoderRst(PlateLRMotor); // 找到零点后清0编码器   2023.9.15
+2023.11.1  2023.11.1  VERAddr
+2023.11。13     s_SewResetStartStep	= s_SewResetStep;    //s_SewStartStep = s_SewResetStep;  2023.11.13
+	s_SewResetEndStep= s_SewResetStep;	//s_SewEndStep = s_SewResetStep;
+2023.11.23 	缝齿电机量程判断，缝齿多缝一针
+		//2023.11.23  多一针 >=
+                                //2023.11.23  考虑缝齿电机量程，防止参数设错，掉下来
+                if(NextPos<SewTeoFileContext.SewTeoParam.iMotorRange[7])
+2023.12.9  基本复位，可以单步执行，4按键带连续功能，输入数字的时候，会出来几个
+2023.12.11  袜筒升降误差50报警
+                    风门一圈脉冲减半，最大  220，走110        150走75
+                    风门方向取反， 原来走150 是下吸风，实际走75的时候是上吸风最大
+2023.12.13   11 缝头加每针缝2遍功能          缝头1/2 缝2遍             *      if (SewTeoFileContext.SewTeoParam.iSewType == 1) //如果是每针缝2次  2023.12.13
+                      14 抓手上下和接袜筒组合增加逐个循环功能（优先）     倾斜模式  普通 高级     摆动模式（抓手模式）
+	  (SewTeoFileContext.SewTeoParam.iSlvSwingMode==1)    SewTeoFileContext.SewTeoParam.iSlvTiltMode==1
+2023.12.14   循环单步也可以执行,加缝后翻袜循环
+2023.12.22   压环有2个循环处理
+2023.12.23   袜筒升降 锁定电流加大1A，原来0.5A
+2023.12.26   急停状态，一直不消掉，不能执行
+2024.1.4      改逻辑，编码器可以赋值，掉电恢复用
+2024.1.26    23,24  效验开始 结束 都可以直接运行    测试对了，后去掉，不安全
+2024.2.17    s_PowerResetState=1; //2023.7.18 执行过基本复位后，电机归零时间变短  2024.2.17   基本复位改忘了了
+	    //2024.2.17  校准 变单步
+	    else
+   	 {
+  		s_StopFlag = 0; //故障切换到单步
+
+   	 }   
+
+	if (s_SewingStep > 1) //2024.2.17  复位电机出错，执行链条错了
+2024.2.28    缝头电机测试 一直转，按-  停止
+2024.3.9     抓手上下运行 电流4 改为5A 静止0.5A 改1A    袜筒上下 静止 1A 改为1.5
+2024.3.19   加袜筒升降参数1  iSlvTiltPos ，袜筒摆动参数1  iSlvIOPos
+2024.3.21  效验开始 结束 都可以直接运行   (s_SewBigStep == 24) ||  
+2024.4.13  缝头掉电存储，恢复
+2024.4.18   缝头信号电平可以反向   UCHAR  SewSensLevel[50];  //2024.4.18 信号电平  0-正常  1-方向
+2024.4.19
+		//0 -正常 1-反向 2024.4.18   2024.4.19
+		if ((pSewSensInfo[i].cEnable&0xf0) != 0) 
+			//0 -开 1-关   76-51  0  开始  2024.4.19
+			if (((SewSensInfo[25].cEnable&0X0F) == 0) && (WorkInfo.cSewCurrMode == 0)) //2022.9.4  WorkInfo.cSewCurrMode  =0 正常  =1  测试模式
+	(SewSensInfo[11].cEnable&0X0F)
+2024.4.27  气阀数据CAN发送2次，延时2MS 一次
+            //2024.4.27  延时2MS 在发一次
+            DelayMS(2);
+            SewSewEV_Send(s_ValveData,4); //2024.4.27   
+2024.5.19  摆臂保护，摆臂左右电机报上去，显示编码器值 ，可以重新开始
+2024.5.21  摆臂保护暂停和取消，归零时间 改短
+	  MotorControl_WaitWhileActive
+2024.5.27   TestMotorControl_WaitTimeActive   加编码器对比不对退出
+2024.5.28  摆臂上下归零                 if((count%200)==0)  //0.5S 比较下  2024.5.28
+2024.6.12   有马达归零故障，抓手马达测试归零后，故障标志清零了，到运行不弹出故障
+			if (s_MotorZeroFlag == 1)
+			{
+		//2024.6.12	s_MotorZeroFlag = 0;
+			}
+2024.6.15   翻盖电机到极限 报警时间加长
+	if(((Tempsignal.longdata & SIGNAL13) == SIGNAL13)||(iBusyCount>3000)) //2024.6.15  2000
+2024.6.24  		//2 气阀动作  移动信号检测后面
+                              		//4 检查信号动作  2个时间加起来判断信号
+		TecSignalAction(pSewTeoAct.ValveSignalInfo,pSewTeoAct.iAlarmDelay/10); //2024.6.24
+2024.8.22   缝头要加5个气阀 气阀号要用袜机的 53 54 65 66 67 68
+2024.9.5     掉电处理
+                   MotorControl_GetPosition(MotorId);
+                   恢复，可以用急停的
+                    //2023.2.17  急停在弹出状态才可以用 2023.7.29
+              if (GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_10) == 0x01) //急停按键松开
+              {
+                    Exti_StopRun();   //上位机恢复
+                    if(s_cRecvDataBuf[1]==1)
+                    {
+                       s_StopFlag = 1; //2023.2.17 故障切换到自动
+                    } 
+                    else
+                    {
+                       s_StopFlag = 0;
+                     }  
+                        
+              }
+2024.9.19          //2024.9.19   清零后，没弹出故障界面，到测试界面，信号正常后，会导致不运行
+		//2024.9.19 WorkInfo.SingalErrID = 0;
+2024.9.23
+	s_SewPinRunPro=0
+	s_StepTecModeBack
+2024.9.24   缝头掉电，有缝齿编码器故障会不动，状态没恢复		
+		//缝齿电机 编码器故障  (s_QueryMotorID =0
+		if ((s_EncoderErrFlag == 1) && (s_QueryMotorID == SewPlateMotor))
+    		s_CheckStatePro=0; //2024.9.24  缝齿不效验脉冲   
+    		//2024.9.24
+    		s_QueryMotorID = SewingMotor; 
+2024.9.25           做完时候没掉电数据     WriteAllPowerSaveInfo();//2024.9.25     最好做完后，数据恢复的时候，可以自动归零
+2024.10.4        缝头电机测试后，掉电取消，关电可以恢复
+                            //2024.10.4  掉电失效
+            WorkInfo.cPowerWorkState=0x55;
+            WriteAllPowerSaveInfoPower();   //初始化掉电数据
+2024.10.13   风门电机掉点位置不对
+       //风门归零  2024.10.13
+       TestWindSetHome();
+       if(StepMotoRunInfo[8].MotorValueEnd!=0)
+       {  
+            WindPosCtrl(StepMotoRunInfo[8].MotorValueEnd);
+       }
+2024.10.29   缝头中间按急停，在按继续，会跳过下一步
+
+ //           s_SewPinRunPro=0;//2024.9.24   缝齿电机可以转
+2024.11.23  缝前设置的话，会一直转
+             2024.12.4  缝前设置的话，缝头断线了，才会一直转，应该是穿线里面有缝前
+    //2024.12.4  缝头断线，要是有缝前的话，会不计数
+	if(((s_SewBigStep >3)&&(s_SewingMode!=BeforeSewing))||(s_SewPinRunPro==0))      //2023.12.20  手摇不动，停机时候 
+2025.3.13   循环不完成，没有结束，会开始就跳转到 开始
+2025.3.15   比归零速度低处理
+                     //2025.3.15 重设归零速度
+ 	MotorControl_SetParam(i, Powerstep01_1_MIN_SPEED, MinSpd_rmin_to_Par(SewTeoFileContext.SewTeoParam.SewMotSpeed[i].iMotZeroSpeed)); //设置电机默认速度
+	MotorControl_WaitWhileActive(i);       
+2025.4.19  应为有浮点数 最小速度会大于最大速度，导致出错
+2025.5.20 盲缝最后几针 缝N针范围，按一针针来  没完成，不使用
+2025.6.12  摆臂左右，6000直接归零会报错，改参数 	全部频率试下
+//2025.6.19 第一次进来不动，应该移到后面去就可以了，有空再测
+2025.8.8   缝头机接近开关异常，没有报警
+                缝前空缝报警，没提醒，不响应
+                 //2025.8.9 缝前空缝 张力线断时候 38 39恢复，不要清标准位
+                   if(s_SewBigStep<24) 
+                   { 
+                      s_SewingMode = NoSewing;   //置成停止标志
+                   }
+//2025.8.10 缝头第一针多缝一次
+	缝头盲缝，N 针次数为 1 时，缝头执行错误    
+
+2025.8.10  缝头中故障，在38 39 中间在出现急停或者其他的，一直死循环
+                    //2025.8.10
+                      if((s_SewingMode!=NoSewing)&&(s_SewBigStep<4)) 
+2025.8.19 缝前速度改为200
+                 缝后压环次数循环
+//缝头前后空缝速度
+	#define BeforeAfterSpd  200  //2022.9.14   2025.8.19  130 改 200
+2025.8.28
+    //2025.8.28 数据错乱 屏蔽 bTempContext[i++]，位置错误，数据乱了
+2025.9.1	电机2个位置模式能同时动
+2025.10.7 使用最后一阵位置数据
+	//2025.10.7 最后一阵 到 第一针
+                //2025.10.7 修正
+                if(SewTeoFileContext.SewTeoParam.iSewLastNdl>SewTeoFileContext.SewTeoParam.iSewFirst0Pos)
+                {  
+                   PulseNum = (BasicInfo.iPinCaseAmount / 2)*(SewTeoFileContext.SewTeoParam.iSewLastNdl-SewTeoFileContext.SewTeoParam.iSewFirst0Pos)/(BasicInfo.iPinCaseAmount / 2-1);
+            
+                    if(((BasicInfo.iPinCaseAmount / 2)*(SewTeoFileContext.SewTeoParam.iSewLastNdl-SewTeoFileContext.SewTeoParam.iSewFirst0Pos)%(BasicInfo.iPinCaseAmount / 2-1))
+                               >(BasicInfo.iPinCaseAmount / 4))
+                   {
+                      PulseNum++;
+                   
+                   }             
+                }
+                else
+                {
+                   PulseNum = (180 * RATIOS * SewCLK) / 360;
+                 }  
+2025.10.26 
+   	 //2025.10.26    连续掉电不能继续执行   
+    	s_StepTecMode=NoTeching;
+
+              缝头断线，到测试里面 连续绕线，可以恢复
+              if(s_SewingMode!=YarnRun)   //2025.10.26   连续按恢复不了
+            {  
+                s_SewingModeTemp=s_SewingMode; 
+            }
+2025.10.28   急停不能绕线
+                  翻盖电机延时加长 3000 变12000

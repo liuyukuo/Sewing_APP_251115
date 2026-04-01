@@ -1,0 +1,237 @@
+***********************************************************/
+/* Device 2      袜筒升降 (有编码器)                                         */
+/****************************************************************************/
+
+/**************************** Speed Profile *********************************/
+/// Register : ACC
+/// Acceleration rate in step/s2, range 14.55 to 59590 steps/s^2
+#define Powerstep01_1_CONF_PARAM_ACC_DEVICE_2 (10000)              //大概ACC=40时加速度为582steps/s^2
+#define Powerstep01_1_rmin2_Par_ACC_DEVICE_2 (2000)                // 范围 4.365(r/min/s) ~ 17881(r/min/s)
+/// Register : DEC
+/// Deceleration rate in step/s2, range 14.55 to 59590 steps/s^2
+#define Powerstep01_1_CONF_PARAM_DEC_DEVICE_2 (5820)
+#define Powerstep01_1_rmin2_Par_DEC_DEVICE_2 (2000)                // 范围 4.365(r/min/s) ~ 17881(r/min/s)
+
+///Register : MAX_SPEED
+/// Maximum speed in step/s, range 15.25 to 15610 steps/s
+#define Powerstep01_1_CONF_PARAM_MAX_SPEED_DEVICE_2 (15600)
+#define Powerstep01_1_rmin_Par_MAX_SPEED_DEVICE_2 (800)            ////范围：3(r/min) ~ 4683(r/min)
+
+/// Register : MIN_SPEED
+/// Minimum speed in step/s, range 0 to 976.3 steps/s
+#define Powerstep01_1_CONF_PARAM_MIN_SPEED_DEVICE_2 (0)
+#define Powerstep01_1_rmin_Par_MIN_SPEED_DEVICE_2 (60)         //    0 ~ 293 (r/min)
+
+/// Register : FS_SPD
+/// Full step speed in step/s, range 7.63 to 15625 steps/s
+#define Powerstep01_1_CONF_PARAM_FS_SPD_DEVICE_2 (244.16)
+
+/// Register : FS_SPD - field : BOOST_MODE
+/// Boost of the amplitude square wave, enum Powerstep01_1_BoostMode_t
+#define Powerstep01_1_CONF_PARAM_BOOST_MODE_DEVICE_2 (Powerstep01_1_BOOST_MODE_OFF)
+
+
+/************************ Voltage mode parameters  **************************/
+/// Register : KVAL_ACC
+/// Acceleration duty cycle (torque) in %, range 0 to 99.6%
+#define Powerstep01_1_CONF_PARAM_KVAL_ACC_DEVICE_2 (16.02)
+
+/// Register : KVAL_DEC
+/// Deceleration duty cycle (torque) in %, range 0 to 99.6%
+#define Powerstep01_1_CONF_PARAM_KVAL_DEC_DEVICE_2 (16.02)
+
+/// Register : KVAL_RUN
+/// Run duty cycle (torque) in %, range 0 to 99.6%
+#define Powerstep01_1_CONF_PARAM_KVAL_RUN_DEVICE_2 (16.02)
+
+/// Register : KVAL_HOLD
+/// Hold duty cycle (torque) in %, range 0 to 99.6%
+#define Powerstep01_1_CONF_PARAM_KVAL_HOLD_DEVICE_2 (16.02)
+
+/// Register : CONFIG - field : EN_VSCOMP
+/// Motor Supply Voltage Compensation enabling , enum Powerstep01_1_ConfigEnVscomp_t
+#define Powerstep01_1_CONF_PARAM_VS_COMP_DEVICE_2 (Powerstep01_1_CONFIG_VS_COMP_DISABLE)
+
+/// Register : MIN_SPEED - field : LSPD_OPT
+/// Low speed optimization bit, enum Powerstep01_1_LspdOpt_t
+#define Powerstep01_1_CONF_PARAM_LSPD_BIT_DEVICE_2 (Powerstep01_1_LSPD_OPT_OFF)
+
+/// Register : K_THERM
+/// Thermal compensation param, range 1 to 1.46875
+#define Powerstep01_1_CONF_PARAM_K_THERM_DEVICE_2 (1)
+
+/// Register : INT_SPEED
+/// Intersect speed settings for BEMF compensation in steps/s, range 0 to 3906 steps/s
+#define Powerstep01_1_CONF_PARAM_INT_SPD_DEVICE_2 (61.512)
+
+/// Register : ST_SLP
+/// BEMF start slope settings for BEMF compensation in % step/s, range 0 to 0.4% s/step
+#define Powerstep01_1_CONF_PARAM_ST_SLP_DEVICE_2 (0.03815)
+
+/// Register : FN_SLP_ACC
+/// BEMF final acc slope settings for BEMF compensation in % step/s, range 0 to 0.4% s/step
+#define Powerstep01_1_CONF_PARAM_FN_SLP_ACC_DEVICE_2 (0.06256)
+
+/// Register : FN_SLP_DEC
+/// BEMF final dec slope settings for BEMF compensation in % step/s, range 0 to 0.4% s/step
+#define Powerstep01_1_CONF_PARAM_FN_SLP_DEC_DEVICE_2 (0.06256)
+
+/// Register : CONFIG - field : F_PWM_INT
+/// PWM Frequency Integer division, enum Powerstep01_1_ConfigFPwmInt_t
+#define Powerstep01_1_CONF_PARAM_PWM_DIV_DEVICE_2 (Powerstep01_1_CONFIG_PWM_DIV_2)
+
+/// Register : CONFIG - field : F_PWM_DEC
+/// PWM Frequency Integer Multiplier, enum Powerstep01_1_ConfigFPwmDec_t
+#define Powerstep01_1_CONF_PARAM_PWM_MUL_DEVICE_2 (Powerstep01_1_CONFIG_PWM_MUL_1)
+
+/******************** Advance current control parameters  *********************/
+
+
+#ifdef Powerstep01
+/// Register : TVAL_ACC
+/// Acceleration torque in mV, range from 7.8mV to 1000 mV
+#define Powerstep01_1_CONF_PARAM_TVAL_ACC_DEVICE_2  (400)
+#define Powerstep01_1_Current_to_PARAM_TVAL_ACC_DEVICE_2  (5)  //0 ~ 10 A
+
+/// Register : TVAL_DEC
+/// Deceleration torque in mV, range from 7.8mV to 1000 mV
+#define Powerstep01_1_CONF_PARAM_TVAL_DEC_DEVICE_2  (400)
+#define Powerstep01_1_Current_to_PARAM_TVAL_DEC_DEVICE_2  (5)  //0 ~ 10 A
+
+/// Register : TVAL_RUN
+/// Running torque in mV, range from 7.8mV to 1000 mV
+#define Powerstep01_1_CONF_PARAM_TVAL_RUN_DEVICE_2  (400)
+#define Powerstep01_1_Current_to_PARAM_TVAL_RUN_DEVICE_2  (5)  //0 ~ 10 A
+
+/// Register : TVAL_HOLD
+/// Holding torque in mV, range from 7.8mV to 1000 mV
+#define Powerstep01_1_CONF_PARAM_TVAL_HOLD_DEVICE_2 (250)
+#define Powerstep01_1_Current_to_PARAM_TVAL_HOLD_DEVICE_2  (1.5)  //0 ~ 10 A  2023.12.23  2024.3.9
+
+
+#else    //L6472
+
+//TVAL_ACC
+#define Powerstep01_1_Current_to_PARAM_TVAL_ACC_DEVICE_2  (3)  //0 ~ 4 A
+//TVAL_DEC
+#define Powerstep01_1_Current_to_PARAM_TVAL_DEC_DEVICE_2  (3)  //0 ~ 4 A
+//TVAL_RUN
+#define Powerstep01_1_Current_to_PARAM_TVAL_RUN_DEVICE_2 (3)  //0 ~ 4 A
+//TVAL_HOLD
+#define Powerstep01_1_Current_to_PARAM_TVAL_HOLD_DEVICE_2  (0.5)  //0 ~ 4 A
+
+#endif
+
+/// Register : CONFIG - field : EN_TQREG
+/// External torque regulation enabling , enum Powerstep01_1_ConfigEnTqReg_t
+#define Powerstep01_1_CONF_PARAM_TQ_REG_DEVICE_2 (Powerstep01_1_CONFIG_TQ_REG_TVAL_USED)
+
+/// Register : CONFIG - field : PRED_EN
+/// Predictive current enabling , enum Powerstep01_1_ConfigPredEn_t
+#define Powerstep01_1_CONF_PARAM_PRED_EN_DEVICE_2 (Powerstep01_1_CONFIG_PRED_DISABLE)
+
+///  Register : TON_MIN
+///  Minimum on-time in us, range 0.5us to 64us
+#define Powerstep01_1_CONF_PARAM_TON_MIN_DEVICE_2 (3.0)
+
+/// Register : TOFF_MIN
+///  Minimum off-time in us, range 0.5us to 64us
+#define Powerstep01_1_CONF_PARAM_TOFF_MIN_DEVICE_2 (21.0)
+
+/// Register : T_FAST - field: TOFF_FAST
+/// Maximum fast decay time , enum Powerstep01_1_ToffFast_t
+
+#ifdef Powerstep01
+
+#define Powerstep01_1_CONF_PARAM_TOFF_FAST_DEVICE_2  (Powerstep01_1_TOFF_FAST_8us)
+
+#else //L6472
+
+#define Powerstep01_1_CONF_PARAM_TOFF_FAST_DEVICE_2  (Powerstep01_1_TOFF_FAST_5us)
+
+#endif
+
+/// Register : T_FAST - field: FAST_STEP
+///  Maximum fall step time , enum Powerstep01_1_FastStep_t
+#define Powerstep01_1_CONF_PARAM_FAST_STEP_DEVICE_2  (Powerstep01_1_FAST_STEP_12us)
+
+/// Register : CONFIG - field : TSW
+/// Switching period, enum Powerstep01_1_ConfigTsw_t
+#define Powerstep01_1_CONF_PARAM_TSW_DEVICE_2 (Powerstep01_1_CONFIG_TSW_020us)
+
+/****************************** Gate Driving **********************************/
+
+/// Register : GATECFG1 - field : IGATE
+/// Gate sink/source current via enum Powerstep01_1_Igate_t
+#define Powerstep01_1_CONF_PARAM_IGATE_DEVICE_2      (Powerstep01_1_IGATE_64mA)
+
+/// Register : CONFIG - field : VCCVAL
+/// VCC Val, enum Powerstep01_1_ConfigVccVal_t
+#define Powerstep01_1_CONF_PARAM_VCCVAL_DEVICE_2 (Powerstep01_1_CONFIG_VCCVAL_15V)
+
+/// Register : CONFIG - field : UVLOVAL
+/// UVLO Threshold via Powerstep01_1_ConfigUvLoVal_t
+#define Powerstep01_1_CONF_PARAM_UVLOVAL_DEVICE_2    (Powerstep01_1_CONFIG_UVLOVAL_LOW)
+
+/// Register : GATECFG1 - field : TBOOST
+/// Duration of the overboost phase during gate turn-off via enum Powerstep01_1_Tboost_t
+#define Powerstep01_1_CONF_PARAM_TBOOST_DEVICE_2     (Powerstep01_1_TBOOST_0ns)
+
+/// Register : GATECFG1 - field : TCC
+/// Controlled current time via enum Powerstep01_1_Tcc_t
+#define Powerstep01_1_CONF_PARAM_TCC_DEVICE_2        (Powerstep01_1_TCC_500ns)
+
+/// Duration of the blanking time via enum Powerstep01_1_TBlank_t
+#define Powerstep01_1_CONF_PARAM_TBLANK_DEVICE_2     (Powerstep01_1_TBLANK_375ns)
+
+/// Register : GATECFG2 - field : TDT
+/// Duration of the dead time via enum Powerstep01_1_Tdt_t
+#define Powerstep01_1_CONF_PARAM_TDT_DEVICE_2        (Powerstep01_1_TDT_125ns)
+
+/******************************* Others *************************************/
+
+/// Register : OCD_TH
+/// Overcurrent threshold settings via enum Powerstep01_1_OcdTh_t
+#define Powerstep01_1_CONF_PARAM_OCD_TH_DEVICE_2 (Powerstep01_1_OCD_TH_593_75mV)  //6A
+
+/// Register : CONFIG - field : OC_SD
+/// Over current shutwdown enabling, enum Powerstep01_1_ConfigOcSd_t
+#define Powerstep01_1_CONF_PARAM_OC_SD_DEVICE_2 (Powerstep01_1_CONFIG_OC_SD_ENABLE)
+
+/// Register : STALL_TH
+/// Stall threshold settings in mV, range 31.25mV to 1000mV
+#define Powerstep01_1_CONF_PARAM_STALL_TH_DEVICE_2 (531.25)
+
+/// Register : ALARM_EN
+/// Alarm settings via bitmap enum Powerstep01_1_AlarmEn_t
+#define Powerstep01_1_CONF_PARAM_ALARM_EN_DEVICE_2 (Powerstep01_1_ALARM_EN_OVERCURRENT | \
+                                                  Powerstep01_1_ALARM_EN_THERMAL_SHUTDOWN |  \
+                                                  Powerstep01_1_ALARM_EN_THERMAL_WARNING |  \
+                                                  Powerstep01_1_ALARM_EN_UVLO |  \
+                                                  Powerstep01_1_ALARM_EN_STALL_DETECTION |  \
+                                                  Powerstep01_1_ALARM_EN_SW_TURN_ON | \
+                                                  Powerstep01_1_ALARM_EN_WRONG_NPERF_CMD)
+
+/// Register : CONFIG - field : SW_MODE
+/// External switch hard stop interrupt mode, enum Powerstep01_1_ConfigSwMode_t
+#define Powerstep01_1_CONF_PARAM_SW_MODE_DEVICE_2 (Powerstep01_1_CONFIG_SW_USER) //2022.4.8
+
+/// Register : STEP_MODE - field : STEP_MODE
+/// Step mode settings via enum Powerstep01_1_StepSel_t
+#define Powerstep01_1_CONF_PARAM_STEP_MODE_DEVICE_2 (STEP_MODE_HALF)
+
+/// Register : STEP_MODE - field : CM_VM
+/// Current mode or Voltage mode via enum Powerstep01_1_CmVm_t
+#define Powerstep01_1_CONF_PARAM_CM_VM_DEVICE_2 (Powerstep01_1_CM_VM_CURRENT)
+
+/// Register : STEP_MODE - Field : SYNC_MODE and SYNC_EN
+/// Synch. Mode settings via enum Powerstep01_1_SyncSel_t
+#define Powerstep01_1_CONF_PARAM_SYNC_MODE_DEVICE_2 (Powerstep01_1_SYNC_SEL_DISABLED)
+
+/// Register : CONFIG - field : OSC_CLK_SEL
+/// Clock setting , enum Powerstep01_1_ConfigOscMgmt_t
+#define Powerstep01_1_CONF_PARAM_CLOCK_SETTING_DEVICE_2 (Powerstep01_1_CONFIG_INT_16MHZ_OSCOUT_8MHZ)
+
+/// Register : GATECFG1 - field : WD_EN
+/// External clock watchdog, enum Powerstep01_1_WdEn_t
+#define Powerstep01_1_CONF_PARAM_WD_EN_DEVICE_2 (Powerstep01_1_WD_EN_DISABLE)

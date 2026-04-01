@@ -1,0 +1,106 @@
+
+
+
+
+
+
+
+#ifndef __BSP_DATA_H__
+#define __BSP_DATA_H__
+
+#if 0
+typedef signed long  s32;
+typedef signed short s16;
+typedef signed char  s8;
+
+
+typedef signed long  const sc32;  /* Read Only */
+typedef signed short const sc16;  /* Read Only */
+typedef signed char  const sc8;   /* Read Only */
+
+typedef volatile signed long  vs32;
+typedef volatile signed short vs16;
+typedef volatile signed char  vs8;
+
+typedef volatile signed long  const vsc32;  /* Read Only */
+typedef volatile signed short const vsc16;  /* Read Only */
+typedef volatile signed char  const vsc8;   /* Read Only */
+
+
+typedef unsigned long  u32;
+typedef unsigned short u16;
+typedef unsigned char  u8;
+
+typedef unsigned long  const uc32;  /* Read Only */
+typedef unsigned short const uc16;  /* Read Only */
+typedef unsigned char  const uc8;   /* Read Only */
+
+typedef volatile unsigned long  vu32;
+typedef volatile unsigned short vu16;
+typedef volatile unsigned char  vu8;
+
+typedef volatile unsigned long  const vuc32;  /* Read Only */
+typedef volatile unsigned short const vuc16;  /* Read Only */
+typedef volatile unsigned char  const vuc8;   /* Read Only */
+
+
+typedef enum{FALSE = 0, TRUE = !FALSE} bool;
+typedef enum {ERROR = 0, SUCCESS = !ERROR} ErrorStatus;
+
+#endif
+
+
+typedef signed long  Result;
+
+#define STM_OK		(-1)
+#define STM_ERR		(-2)
+
+#define U8_MAX     ((u8)255)
+#define S8_MAX     ((s8)127)
+#define S8_MIN     ((s8)-128)
+#define U16_MAX    ((u16)65535u)
+#define S16_MAX    ((s16)32767)
+#define S16_MIN    ((s16)-32768)
+#define U32_MAX    ((u32)4294967295uL)
+#define S32_MAX    ((s32)2147483647)
+#define S32_MIN    ((s32)-2147483648)
+
+
+typedef enum
+{
+	KEY_0,
+	KEY_1,
+	KEY_2,
+	KEY_3,
+	KEY_4,
+	KEY_5,
+	KEY_6,
+	KEY_7,
+	KEY_8,
+	KEY_9,
+	KEY_F1,
+	KEY_F2,
+	KEY_F3,
+	KEY_F4,
+	KEY_XIN,
+	KEY_JIN,
+	KEY_UNKNOWN,
+}EN_Key;
+
+
+typedef struct 
+{
+	u8 Door_Sensor;                                         
+	u8 Door_Button;       
+	u8 Door_Alarm;     
+}DOOR_SIGNAL;
+
+typedef struct 
+{
+	u8 PanID;                                         
+	u8 DeviceID;       
+	u8 Device_Addr;     
+}RDRCC2500_INFO;
+
+#endif
+

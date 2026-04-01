@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<userOverrides>
+  <override>
+    <path>D:\Documents\Tencent Files\742440231\FileRecv\MobileFile\SewingMach_210402\SewingMach_APP\app\inc\CanWork.h</path>
+    <encoding>UTF-8</encoding>
+  </override>
+  <override>
+    <path>D:\Documents\Tencent Files\742440231\FileRecv\MobileFile\SewingMach_210402\SewingMach_APP\app\main.c</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI WorkSpeace\Wang_APP`\app\CanWork.c</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI WorkSpeace\Wang_APP`\driver\HardTest\powerstep.h</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\app\inc\CanWork.h</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\driver\HardTest\SPI1.c</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\driver\HardTest\SPI1.h</path>
+    <encoding>System</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\driver\HardTest\ToeTechnology.h</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\driver\HardTest\motorcontrol.c</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\driver\HardTest\motorcontrol.h</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\driver\HardTest\powerstep.c</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\driver\HardTest\powerstep.h</path>
+    <encoding>GB2312</encoding>
+  </override>
+  <override>
+    <path>E:\SI_Source\Wang_APP\driver\HardTest\powerstep_target.h</path>
+    <encoding>GB2312</encoding>
+  </override>
+</userOverrides>
+
+

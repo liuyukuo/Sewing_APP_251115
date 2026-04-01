@@ -1,0 +1,18 @@
+{
+  "workspace": {
+    "path": "${workspaceFolder}\\SewingMach_APP.eww"
+  },
+  "workspaces": {
+    "${workspaceFolder}\\SewingMach_APP.eww": {
+      "configs": {
+        "${workspaceFolder}\\SewingMach_APP.ewp": "STM3210C-EVAL"
+      },
+      "selected": {
+        "path": "${workspaceFolder}\\SewingMach_APP.ewp"
+      }
+    }
+  },
+  "workbench": {
+    "path": "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.1"
+  }
+}
